@@ -1,0 +1,361 @@
+.chat {
+  --accent: light-dark(var(--mantine-color-orange-8), var(--mantine-color-orange-4));
+  --ink: light-dark(var(--mantine-color-gray-9), var(--mantine-color-gray-0));
+  --edge: var(--mantine-color-default-border);
+  --width: min(calc(100% - 48px), 760px);
+  --mantine-color-dimmed: light-dark(var(--mantine-color-gray-7), var(--mantine-color-dark-1));
+}
+
+.chat,
+.conversation {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  min-width: 0;
+}
+
+.toolbar {
+  padding: 12px clamp(12px, 2vw, 32px);
+}
+
+.toolbar button {
+  flex-shrink: 0;
+}
+
+.toolbar p {
+  min-width: 0;
+}
+
+.thread {
+  padding: 3px 6px;
+  margin-block: 2px;
+  border-radius: 10px;
+}
+
+.thread:hover,
+.thread[data-active] {
+  background: var(--mantine-color-default-hover);
+}
+
+.conversation[data-empty] {
+  overflow: auto;
+  padding-block: 16px max(10dvh, 40px);
+}
+
+.heading {
+  color: var(--accent);
+  text-align: center;
+  margin-top: auto;
+  margin-bottom: 28px;
+}
+
+.heading svg {
+  display: block;
+  margin: 0 auto 12px;
+}
+
+.heading .title {
+  font-size: clamp(25px, 4vw, 36px);
+  font-weight: 620;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+
+.dock {
+  position: relative;
+  width: var(--width);
+  margin: 12px auto max(24px, env(safe-area-inset-bottom));
+}
+
+.conversation[data-empty] .dock {
+  margin-block: 0;
+}
+
+.composer {
+  padding: 10px 14px 12px 18px;
+  border: 1px solid light-dark(var(--mantine-color-gray-4), var(--mantine-color-dark-4));
+  border-radius: 20px;
+  background: light-dark(white, var(--mantine-color-dark-6));
+  box-shadow: 0 6px 28px light-dark(#1b283009, #0002);
+  transition: border-color 160ms;
+}
+
+.composer:focus-within {
+  border-color: var(--accent);
+}
+
+.composer textarea {
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.composer textarea::placeholder {
+  color: var(--mantine-color-dimmed);
+}
+
+.composer .send:disabled {
+  background: light-dark(var(--mantine-color-orange-1), var(--mantine-color-dark-4));
+  color: light-dark(var(--mantine-color-orange-9), var(--mantine-color-dark-0));
+}
+
+.starters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: var(--width);
+  margin: 18px auto auto;
+}
+
+.starters .prompt {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  align-content: start;
+  gap: 9px 8px;
+  padding: 16px;
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--mantine-color-dimmed);
+  transition:
+    background-color 160ms,
+    border-color 160ms;
+}
+
+.prompt strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.prompt span {
+  grid-column: 1 / -1;
+  text-wrap: pretty;
+}
+
+.prompt svg:first-child {
+  color: var(--accent);
+}
+
+.prompt svg:last-of-type {
+  opacity: 0.65;
+}
+
+.prompt:is(:hover, :focus-visible) {
+  border-color: var(--accent);
+  background-color: light-dark(var(--mantine-color-orange-0), var(--mantine-color-dark-6));
+}
+
+.viewport {
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.dock .jump {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 2px 8px #0002;
+}
+
+.messages {
+  width: var(--width);
+  color: var(--ink);
+  margin: 0 auto;
+  padding: 20px 4px 12px;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+}
+
+.user {
+  background: var(--mantine-color-default-hover);
+  width: fit-content;
+  max-width: 90%;
+  border-radius: 18px;
+  margin: 0 0 24px auto;
+  padding: 12px 18px;
+  white-space: pre-wrap;
+}
+
+.answer:not(:last-child) {
+  margin-bottom: 24px;
+}
+
+.markdown {
+  line-height: 1.7;
+}
+
+.markdown > :first-child {
+  margin-top: 0;
+}
+
+.markdown > :last-child {
+  margin-bottom: 0;
+}
+
+.markdown :is(h1, h2, h3, h4, h5, h6) {
+  margin-block: 1.1em 0.4em;
+  font-size: 1.12em;
+  line-height: 1.4;
+}
+
+.markdown :is(h1, h2) {
+  font-size: 1.25em;
+}
+
+.markdown :is(ul, ol) {
+  padding-inline-start: 1.5em;
+}
+
+.markdown blockquote {
+  margin-inline: 0;
+  padding-left: 1em;
+  border-left: 3px solid var(--edge);
+  color: var(--mantine-color-dimmed);
+}
+
+.markdown a,
+.source {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+
+.source {
+  border-radius: 8px;
+  border: 1px solid var(--edge);
+  padding: 5px 9px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  text-decoration: none;
+}
+
+.source:hover {
+  border-color: currentColor;
+}
+
+.source svg {
+  flex-shrink: 0;
+}
+
+.markdown pre,
+.markdown :not(pre) > code {
+  border-radius: 6px;
+  background-color: var(--mantine-color-default-hover);
+  padding: 2px 5px;
+}
+
+.markdown code {
+  font-size: 0.88em;
+  font-family: var(--mantine-font-family-monospace);
+}
+
+.markdown pre {
+  overflow-x: auto;
+  padding: 14px;
+}
+
+.markdown table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+  margin-block: 1em;
+}
+
+.markdown :is(td, th) {
+  border: 1px solid var(--edge);
+  min-width: 5em;
+  padding: 7px 10px;
+}
+
+.markdown th {
+  background: var(--mantine-color-default-hover);
+}
+
+.lookups {
+  margin-bottom: 12px;
+  color: var(--mantine-color-dimmed);
+  font-size: var(--mantine-font-size-sm);
+}
+
+.lookups summary {
+  cursor: pointer;
+  width: fit-content;
+}
+
+.lookups div {
+  margin: 4px 0 0 4px;
+  padding-inline-start: 12px;
+  border-inline-start: 1px solid var(--edge);
+}
+
+@media (max-width: 660px) {
+  .chat {
+    --width: calc(100% - 28px);
+  }
+  .toolbar {
+    padding: 8px;
+  }
+  .conversation[data-empty] {
+    padding-block: 12px 32px;
+  }
+  .heading {
+    margin-bottom: 20px;
+  }
+  .heading svg {
+    width: 204px;
+    height: auto;
+    margin-bottom: 6px;
+  }
+  .starters {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .starters .prompt {
+    padding: 12px;
+    gap: 12px;
+    color: var(--ink);
+  }
+  .prompt strong {
+    display: none;
+  }
+  .prompt span {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .dock {
+    margin-block: 6px max(12px, env(safe-area-inset-bottom));
+  }
+  .composer {
+    padding: 6px 12px 10px 14px;
+  }
+}
+
+@media (max-height: 560px) {
+  .heading svg,
+  .heading {
+    display: none;
+  }
+  .conversation[data-empty] .dock {
+    margin-top: auto;
+  }
+  .composer textarea {
+    max-height: 25dvh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .composer,
+  .starters .prompt {
+    transition: none;
+  }
+}

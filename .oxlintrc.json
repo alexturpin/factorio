@@ -1,0 +1,12 @@
+{
+  "categories": { "correctness": "error" },
+  "plugins": ["typescript", "react"],
+  "ignorePatterns": [
+    "node_modules",
+    "dist",
+    ".wrangler",
+    "src/routeTree.gen.ts",
+    "worker-configuration.d.ts",
+    "src/game/data.json"
+  ]
+}

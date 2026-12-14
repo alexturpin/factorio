@@ -1,0 +1,66 @@
+.card {
+  overflow: hidden;
+}
+
+.layout {
+  background: #101d2d;
+  color: #f0f6ff;
+  font-variant-numeric: tabular-nums;
+}
+
+.preview > svg,
+.expanded > svg {
+  display: block;
+  width: 100%;
+}
+
+.preview > svg {
+  min-height: 128px;
+  max-height: min(300px, 32dvh);
+}
+
+.expanded {
+  height: max(48dvh, 100dvh - 250px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.expanded > svg {
+  height: 100%;
+}
+
+.key {
+  padding: 12px 14px;
+  background: #192a3d;
+  font-size: 13px;
+}
+
+.key span {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.key b {
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  width: 19px;
+  height: 19px;
+  color: #102033;
+  background: #93d6ff;
+}
+
+.key .output {
+  background: #ffe078;
+}
+
+.locations {
+  margin-top: 12px;
+}
+
+.locations summary {
+  cursor: pointer;
+  width: fit-content;
+  font-weight: 600;
+}

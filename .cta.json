@@ -1,0 +1,18 @@
+{
+  "projectName": "factorio",
+  "mode": "file-router",
+  "bundler": "vite",
+  "typescript": true,
+  "tailwind": false,
+  "packageManager": "pnpm",
+  "git": false,
+  "install": false,
+  "intent": true,
+  "addOnOptions": {},
+  "projectPreset": "blank",
+  "routerOnly": false,
+  "includeExamples": false,
+  "version": 1,
+  "framework": "react",
+  "chosenAddOns": ["cloudflare"]
+}

@@ -1,0 +1,33 @@
+node_modules
+.DS_Store
+dist
+dist-ssr
+*.local
+.env
+.nitro
+.tanstack
+.wrangler
+.output
+.vinxi
+__unconfig*
+todos.json
+.env.*
+!.env.example
+.dev.vars*
+coverage/
+.pnpm-store/
+
+# Personal Cloudflare settings and machine-local tools
+/wrangler.jsonc
+/.agents/
+/.codex/
+*.log
+*.pem
+*.key
+
+# Keep game exports and generated tables local. Share the manifest and generator.
+data/**
+!data/*/
+!data/*/*/
+!data/*/*/manifest.json
+/src/game/data.json

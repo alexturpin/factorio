@@ -1,0 +1,13 @@
+body {
+  margin: 0;
+  color: light-dark(#25282c, #e1e4eb);
+  -webkit-font-smoothing: antialiased;
+}
+body [hidden] {
+  display: none !important;
+}
+:root {
+  --accent: light-dark(var(--mantine-color-orange-9), var(--mantine-color-orange-4));
+  --line: light-dark(#e2e4e7, #34373c);
+  --muted: light-dark(#616974, #abb0ba);
+}

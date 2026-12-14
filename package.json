@@ -1,0 +1,68 @@
+{
+  "name": "factorio",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
+  "scripts": {
+    "dev": "vite dev --host 127.0.0.1 --port 3175",
+    "generate-routes": "tsr generate",
+    "game:generate": "node scripts/generate-game.mjs",
+    "build": "CLOUDFLARE_LOAD_DEV_VARS_FROM_DOT_ENV=false vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "lint": "oxlint --type-aware --deny-warnings src scripts vite.config.ts vitest.config.ts",
+    "lint:fix": "pnpm run lint --fix",
+    "format": "oxfmt .",
+    "format:check": "oxfmt --check .",
+    "typecheck": "tsc --noEmit",
+    "cf:typegen": "wrangler types --env-file .env.example --strict-vars false --profile personal",
+    "validate": "pnpm run format:check && pnpm run lint && pnpm run typecheck && pnpm run test && pnpm run build",
+    "deploy": "pnpm run validate && wrangler deploy --profile personal",
+    "tail": "wrangler tail --profile personal"
+  },
+  "dependencies": {
+    "@ai-sdk/openai": "4.0.134",
+    "@ai-sdk/react": "4.0.201",
+    "@mantine/core": "9.9.1",
+    "@mantine/dates": "9.9.1",
+    "@mantine/hooks": "9.9.1",
+    "@mantine/modals": "9.9.1",
+    "@mantine/notifications": "9.9.1",
+    "@tabler/icons-react": "3.57.0",
+    "@tanstack/react-form": "1.33.6",
+    "@tanstack/react-query": "5.108.7",
+    "@tanstack/react-router": "1.171.0",
+    "@tanstack/react-start": "1.170.1",
+    "ai": "7.1.5",
+    "dayjs": "1.11.23",
+    "jose": "6.3.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-markdown": "10.1.0",
+    "remark-gfm": "4.0.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "1.72.2",
+    "@tanstack/cli": "0.72.16",
+    "@tanstack/intent": "0.5.7",
+    "@tanstack/router-cli": "1.168.2",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "oxfmt": "0.82.0",
+    "oxlint": "1.97.0",
+    "oxlint-tsgolint": "7.0.2009",
+    "typescript": "7.0.2",
+    "vite": "8.4.2",
+    "vitest": "5.1.2",
+    "wrangler": "4.173.1"
+  },
+  "engines": {
+    "node": ">=26.15.0 <27"
+  },
+  "packageManager": "pnpm@11.25.0"
+}
